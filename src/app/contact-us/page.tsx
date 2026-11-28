@@ -7,17 +7,20 @@ import { StaggerWrapper, FadeUpBox } from "@/components/ui/Animations";
 
 export default function ContactUsPage() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
+    setErrorMessage("");
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      subject: formData.get("subject"),
-      message: formData.get("message"),
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      subject: String(formData.get("subject") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
     };
 
     try {
@@ -27,12 +30,17 @@ export default function ContactUsPage() {
         body: JSON.stringify(data),
       });
 
+      const result = await res.json().catch(() => ({}));
+
       if (res.ok) {
         setStatus("success");
+        form.reset();
       } else {
+        setErrorMessage(result.error || "Unable to send enquiry. Please try again.");
         setStatus("error");
       }
     } catch {
+      setErrorMessage("Network error while sending enquiry. Please try again.");
       setStatus("error");
     }
   };
@@ -154,7 +162,15 @@ export default function ContactUsPage() {
                       {status === "submitting" ? "Sending..." : "Submit Enquiry"}
                     </button>
                     {status === "error" && (
-                      <p className="text-red-500 text-xs mt-2 text-center font-semibold">An error occurred. Please try again.</p>
+                      <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-500/30 rounded-xl text-red-600 dark:text-red-400 text-xs mt-2 text-center font-medium space-y-1">
+                        <p>{errorMessage || "An error occurred. Please try again."}</p>
+                        <p>
+                          Or email directly at{" "}
+                          <a href="mailto:a.unavane@invictusengg.com" className="underline font-bold">
+                            a.unavane@invictusengg.com
+                          </a>
+                        </p>
+                      </div>
                     )}
                   </form>
                 )}

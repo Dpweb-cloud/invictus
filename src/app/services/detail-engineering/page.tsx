@@ -91,7 +91,7 @@ export default function DetailEngineering() {
               Engineering Capabilities &amp; Deliverables Breakdown
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl leading-relaxed mb-8">
-              Explore our core in-house Piping Engineering capabilities and deliverables breakdown below. Click any item marked with PDF to view sample technical documentation.
+              Explore our core in-house Piping Engineering capabilities and deliverables breakdown below. Click any item marked with PREVIEW to explore our sample technical documentation in our secure interactive previewer.
             </p>
           </FadeUpBox>
 

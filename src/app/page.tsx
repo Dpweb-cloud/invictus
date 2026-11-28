@@ -340,8 +340,8 @@ export default function Home() {
               custom={1} 
               className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold uppercase text-white leading-[1.15] tracking-wide mb-6 drop-shadow-lg max-w-4xl"
             >
-              DETAIL &amp; PIPING ENGINEERING <br className="hidden sm:inline" />
-              <span className="text-[#38BDF8]">FOR GLOBAL INDUSTRIAL PLANTS</span>
+              Plant &amp; Piping Detail <br className="hidden sm:inline" />
+              <span className="text-[#38BDF8]">Engineering Consultancy</span>
             </motion.h1>
 
             {/* Supporting Subtitle */}
