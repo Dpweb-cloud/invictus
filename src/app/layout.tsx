@@ -18,7 +18,7 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Invictus Engineering | Plant and Piping Details Engineering Consultancy",
+  title: "Invictus Engineering | Plant and Piping Detail Engineering Consultancy",
   description:
     "Engineering solutions, project management, and technical expertise for complex industrial infrastructure, oil & gas, chemical, power, and process facilities.",
   icons: {
