@@ -21,6 +21,7 @@ export default function ContactUsPage() {
       email: String(formData.get("email") || "").trim(),
       subject: String(formData.get("subject") || "").trim(),
       message: String(formData.get("message") || "").trim(),
+      website: String(formData.get("website") || "").trim(),
     };
 
     try {
@@ -138,6 +139,10 @@ export default function ContactUsPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input type="text" name="website" id="website" tabIndex={-1} autoComplete="off" />
+                    </div>
                     <div>
                       <label htmlFor="name" className="block text-sm font-bold text-[#071A2B] dark:text-white mb-2">Full Name *</label>
                       <input type="text" name="name" id="name" required className="w-full rounded-2xl border border-gray-300 dark:border-white/10 bg-gray-50/50 dark:bg-white/5 px-4 py-3 text-sm focus:border-[#108A00] focus:outline-none focus:ring-2 focus:ring-[#108A00]/20 transition-all" />
